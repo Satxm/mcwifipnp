@@ -10,6 +10,7 @@ import io.github.satxm.mcwifipnp.network.UPnPModule;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
@@ -24,7 +25,6 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.layouts.EqualSpacingLayout;
 import net.minecraft.client.gui.layouts.EqualSpacingLayout.Orientation;
 import net.minecraft.client.gui.layouts.GridLayout;
-import net.minecraft.client.gui.layouts.GridLayout.RowHelper;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.layouts.LayoutElement;
 import net.minecraft.client.gui.layouts.LinearLayout;
@@ -34,7 +34,6 @@ import net.minecraft.client.gui.screens.multiplayer.RestrictionsScreen;
 import net.minecraft.client.gui.screens.options.HasDifficultyReaction;
 import net.minecraft.client.gui.screens.options.HasGamemasterPermissionReaction;
 import net.minecraft.client.gui.screens.options.InWorldGameRulesScreen;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -254,7 +253,7 @@ public class WorldOptionsScreenNew extends Screen implements HasGamemasterPermis
 	private void generalOptions(final LinearLayout content, final @Nullable IntegratedServer singleplayerServer) {
 		GridLayout grid = content.addChild(new GridLayout());
 		grid.defaultCellSetting().alignHorizontallyCenter();
-		RowHelper rowHelper = grid.columnSpacing(8).rowSpacing(4).createRowHelper(2);
+		GridLayout.RowHelper rowHelper = grid.columnSpacing(8).rowSpacing(4).createRowHelper(2);
 		rowHelper.defaultCellSetting().alignHorizontallyCenter();
 
 		rowHelper.addChild(FocusableTextWidget
@@ -336,8 +335,7 @@ public class WorldOptionsScreenNew extends Screen implements HasGamemasterPermis
 
 		// Back to Vanilla Screen button
 		rowHelper.addChild(Button.builder(Component.translatable("mcwifipnp.gui.backToVanillaScreen"), button -> {
-			this.minecraft.gui
-					.setScreen(new WorldOptionsScreen(this, minecraft.level));
+			this.minecraft.gui.setScreen(new WorldOptionsScreen(this, minecraft.level));
 		}).build());
 
 	}
@@ -345,7 +343,7 @@ public class WorldOptionsScreenNew extends Screen implements HasGamemasterPermis
 	private void multiplayerOptions(final LinearLayout content, final @Nullable IntegratedServer singleplayerServer) {
 		GridLayout grid = content.addChild(new GridLayout());
 		grid.defaultCellSetting().alignHorizontallyCenter();
-		RowHelper rowHelper = grid.columnSpacing(8).rowSpacing(4).createRowHelper(2);
+		GridLayout.RowHelper rowHelper = grid.columnSpacing(8).rowSpacing(4).createRowHelper(2);
 		rowHelper.defaultCellSetting().alignHorizontallyCenter();
 
 		rowHelper.addChild(FocusableTextWidget
@@ -483,7 +481,7 @@ public class WorldOptionsScreenNew extends Screen implements HasGamemasterPermis
 	protected void extractMenuBackground(final GuiGraphicsExtractor graphics) {
 		super.extractMenuBackground(graphics);
 		graphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				Screen.INWORLD_MENU_LIST_BACKGROUND,
 				this.layout.getX(),
 				this.layout.getHeaderHeight(),
@@ -582,8 +580,6 @@ public class WorldOptionsScreenNew extends Screen implements HasGamemasterPermis
 			if (cfg.multiplayerScope != MultiplayerScope.OFF) {
 				this.publish(singleplayerServer, cfg.multiplayerScope);
 			}
-
-			this.minecraft.getPlayerSocialManager().getPresenceHandler().tryUpdatePresence();
 		}
 	}
 

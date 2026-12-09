@@ -21,6 +21,7 @@ import com.mojang.brigadier.context.CommandContext;
 import io.github.satxm.mcwifipnp.network.GlobalIPs;
 import io.github.satxm.mcwifipnp.network.UPnPModule;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.ClickEvent;
@@ -37,7 +38,7 @@ public class IpCommand {
 
 	public static void register(CommandDispatcher<CommandSourceStack> commandDispatcher) {
 		LiteralArgumentBuilder<CommandSourceStack> cmdBuilder = Commands.literal("ip")
-				.requires(Commands.hasPermission(Commands.LEVEL_OWNERS));
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_OWNERS));
 
 		cmdBuilder = cmdBuilder.then(Commands.literal("get")
 				.then(EnumArgument.IP_FAMILY.appendTo(Commands.literal("local").executes(IpCommand::showLocalIPsAll),

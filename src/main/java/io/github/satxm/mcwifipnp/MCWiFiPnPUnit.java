@@ -5,7 +5,10 @@ import org.apache.logging.log4j.Logger;
 
 import com.mojang.brigadier.CommandDispatcher;
 
-import io.github.satxm.mcwifipnp.commands.*;
+import io.github.satxm.mcwifipnp.commands.IpCommand;
+import io.github.satxm.mcwifipnp.commands.OnlineModeCommand;
+import io.github.satxm.mcwifipnp.commands.UPnPCommand;
+import io.github.satxm.mcwifipnp.commands.UUIDFixerCommand;
 import io.github.satxm.mcwifipnp.network.UPnPModule;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;

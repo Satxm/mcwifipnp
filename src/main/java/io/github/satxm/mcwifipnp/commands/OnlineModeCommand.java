@@ -1,12 +1,13 @@
 package io.github.satxm.mcwifipnp.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import io.github.satxm.mcwifipnp.Config;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -14,11 +15,11 @@ import net.minecraft.server.MinecraftServer;
 public class OnlineModeCommand {
 	public static void register(CommandDispatcher<CommandSourceStack> commandDispatcher) {
 		LiteralArgumentBuilder<CommandSourceStack> cmdBuilder = Commands.literal("onlinemode")
-			.requires(Commands.hasPermission(Commands.LEVEL_OWNERS));
+			.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_OWNERS));
 
 		cmdBuilder = cmdBuilder.then(
-			Commands.argument("enabled", BoolArgumentType.bool()).executes(commandContext -> {
-				return setEnabled(commandContext.getSource(), BoolArgumentType.getBool(commandContext, "enabled"));
+			Commands.argument("enabled", BooleanArgument.bool()).executes(commandContext -> {
+				return setEnabled(commandContext.getSource(), BooleanArgument.getBool(commandContext, "enabled"));
 			})
 		).executes(commandContext -> {
 			return showEnabled(commandContext.getSource());
