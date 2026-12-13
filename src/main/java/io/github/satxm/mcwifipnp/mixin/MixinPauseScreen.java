@@ -39,9 +39,10 @@ public abstract class MixinPauseScreen extends Screen {
 			this.cfg = Config.read(server);
 		}
 
-		Component MODIFY_LAN_OPTIONS = this.minecraft.hasSingleplayerServer() && this.minecraft.getSingleplayerServer().isPublished()
-				? Component.translatable("mcwifipnp.gui.lanServerOptions")
-				: Component.translatable("menu.shareToLan");
+		Component MODIFY_LAN_OPTIONS = this.minecraft.hasSingleplayerServer()
+				&& this.minecraft.getSingleplayerServer().isPublished()
+						? Component.translatable("mcwifipnp.gui.lanServerOptions")
+						: Component.translatable("menu.shareToLan");
 
 		// Add a new button to the pause screen to open Lan Options Screen.
 		if (this.minecraft.hasSingleplayerServer() && this.minecraft.getSingleplayerServer().isPublished()
@@ -53,7 +54,7 @@ public abstract class MixinPauseScreen extends Screen {
 						.builder(MODIFY_LAN_OPTIONS,
 								(button) -> this.minecraft.setScreen(new ShareToLanScreenNew(this, true)), true)
 						.width(20).sprite(ResourceLocation.tryParse("icon/language"), 15, 15).build();
-				lanServerSettings.setPosition(this.width / 2 - 124, optionButton.getY());
+				lanServerSettings.setPosition(optionButton.getX() - lanServerSettings.getWidth() - 4, optionButton.getY());
 				lanServerSettings.setTooltip(Tooltip.create(MODIFY_LAN_OPTIONS));
 				this.addRenderableWidget(lanServerSettings);
 			}
@@ -74,6 +75,7 @@ public abstract class MixinPauseScreen extends Screen {
 			elements.set(elements.indexOf(oldButton), newButton);
 			this.removeWidget(oldButton);
 			this.addRenderableWidget(newButton);
+			newButton.active = oldButton.active;
 		}
 	}
 }
